@@ -39,7 +39,7 @@ class _MovieListingState extends State<MovieListing> {
                 movie == null
                     ? 'Ponyo (2008) (U)'
                     : '${movie.title} (${movie.ageRating})',
-                style: const TextStyle(fontSize: 40),
+                style: const TextStyle(fontSize: 40, color: cinemaFontWhite),
               ),
               const SizedBox(height: 20),
               Text(
