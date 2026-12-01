@@ -37,6 +37,7 @@ class NavDrawer extends StatelessWidget {
             ),
             const DrawerTile(title: 'Home', route: '/'),
             const DrawerTile(title: 'Movie Listing', route: '/listing'),
+            const DrawerTile(title: 'Basket', route: '/basket'),
             const DrawerTile(title: 'Settings', route: '/settings'),
           ],
         ),
