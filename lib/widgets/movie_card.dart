@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -72,11 +73,11 @@ class MovieCard extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-                ElevatedButton(
+                PrimaryButton(
+                  label: 'Order',
                   onPressed: () {
                     Navigator.pushNamed(context, '/listing');
                   },
-                  child: const Text('Order Now'),
                 ),
               ]),
             ],
