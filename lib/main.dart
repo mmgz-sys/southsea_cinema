@@ -32,7 +32,8 @@ class SouthseaCinemaApp extends StatelessWidget {
           scaffoldBackgroundColor: cinemaBackground,
           appBarTheme: const AppBarTheme(
             backgroundColor: cinemaBackground,
-            foregroundColor: cinemaFontWhite,
+            iconTheme: IconThemeData(color: cinemaBrand),
+            titleTextStyle: cinemaHeaderStyle,
             elevation: 0,
           ),
         ));
