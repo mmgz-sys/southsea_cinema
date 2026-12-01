@@ -3,6 +3,7 @@ import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/screens/basket_screen.dart';
+import 'package:southsea_cinema/screens/settings_screen.dart';
 
 void main() {
   runApp(const SouthseaCinemaApp());
@@ -25,6 +26,9 @@ class SouthseaCinemaApp extends StatelessWidget {
           },
           '/listing': (BuildContext context) {
             return const MovieListing();
+          },
+          '/settings': (BuildContext context) {
+            return const SettingsScreen();
           },
         },
         debugShowCheckedModeBanner: false,

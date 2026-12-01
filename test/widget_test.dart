@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
+import 'package:southsea_cinema/screens/settings_screen.dart';
 
 void main() {
   testWidgets('Basic app loading test', (WidgetTester tester) async {
@@ -21,6 +22,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Movie Listing'), findsOneWidget);
+    });
+
+    testWidgets('Settings drawer item opens settings screen',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.tap(find.byTooltip('Open navigation menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.text('Settings Screen'), findsOneWidget);
     });
 
     testWidgets('Tapping Order navigates to MovieListing',
