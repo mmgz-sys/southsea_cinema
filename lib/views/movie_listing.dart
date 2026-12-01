@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/models/cart_item.dart';
+import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/repositories/cart_repository.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
-  const MovieListing({super.key});
+  final Movie? movie;
+
+  const MovieListing({super.key, this.movie});
 
   @override
   State<MovieListing> createState() => _MovieListingState();
@@ -16,6 +21,8 @@ class _MovieListingState extends State<MovieListing> {
 
   @override
   Widget build(BuildContext context) {
+    final Movie? movie = widget.movie;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle),
@@ -28,15 +35,17 @@ class _MovieListingState extends State<MovieListing> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Row(
-                children: [
-                  const Text('Ponyo (2008) (U)',
-                      style: TextStyle(fontSize: 40)),
-                ],
+              Text(
+                movie == null
+                    ? 'Ponyo (2008) (U)'
+                    : '${movie.title} (${movie.ageRating})',
+                style: const TextStyle(fontSize: 40),
               ),
               const SizedBox(height: 20),
-              const Text(
-                  'The film tells the story of a young goldfish named Ponyo who desires to become human after forming a friendship with a five-year-old boy named Sosuke.'),
+              Text(
+                movie?.synopsis ??
+                    'The film tells the story of a young goldfish named Ponyo who desires to become human after forming a friendship with a five-year-old boy named Sosuke.',
+              ),
               const SizedBox(height: 50),
               Row(
                 children: [
@@ -74,7 +83,7 @@ class _MovieListingState extends State<MovieListing> {
                       ],
                     ),
                     const SizedBox(width: 50),
-                    const Text('Adult £7.50'),
+                    Text('Adult ${movie?.formattedPrice ?? '£7.50'}'),
                   ],
                 ),
               ),
@@ -82,8 +91,29 @@ class _MovieListingState extends State<MovieListing> {
               PrimaryButton(
                 label: 'Add to Order',
                 onPressed: () {
-                  setState(() => _bookingMessage =
-                      'Added $_quantity tickets to your order');
+                  if (_quantity == 0) {
+                    setState(() {
+                      _bookingMessage = 'Select at least one ticket.';
+                    });
+                    return;
+                  }
+
+                  final Movie? selectedMovie = widget.movie;
+                  if (selectedMovie == null) {
+                    setState(() {
+                      _bookingMessage =
+                          'Open a movie from the home screen to add it to your basket.';
+                    });
+                    return;
+                  }
+
+                  CartRepository.instance.addItem(
+                    CartItem(movie: selectedMovie, quantity: _quantity),
+                  );
+                  setState(() {
+                    _bookingMessage =
+                        'Added $_quantity tickets for ${selectedMovie.title} to your basket.';
+                  });
                 },
               ),
               const SizedBox(height: 30),

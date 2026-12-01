@@ -1,5 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
+import 'package:southsea_cinema/repositories/cart_repository.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/screens/settings_screen.dart';
 
@@ -42,7 +44,31 @@ void main() {
       await tester.tap(find.text('Order').first);
       await tester.pumpAndSettle();
       expect(find.byType(MovieListing), findsOneWidget);
-      expect(find.text('Ponyo (2008) (U)'), findsOneWidget);
+      expect(find.text('Howls Moving Castle (PG-13)'), findsOneWidget);
+    });
+
+    testWidgets('Adding an order puts selected tickets in the cart',
+        (WidgetTester tester) async {
+      final CartRepository cart = CartRepository.instance;
+      cart.clear();
+      addTearDown(cart.clear);
+
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.tap(find.text('Order').first);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(DropdownMenu<int>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2').last);
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Add to Order'));
+      await tester.tap(find.text('Add to Order'));
+      await tester.pumpAndSettle();
+
+      expect(cart.getItems(), hasLength(1));
+      expect(cart.getItems().single.movie.title, 'Howls Moving Castle');
+      expect(cart.getItems().single.quantity, 2);
     });
     testWidgets('Displays movie listing', (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());

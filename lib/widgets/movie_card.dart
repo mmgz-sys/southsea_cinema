@@ -76,7 +76,11 @@ class MovieCard extends StatelessWidget {
                 PrimaryButton(
                   label: 'Order',
                   onPressed: () {
-                    Navigator.pushNamed(context, '/listing');
+                    Navigator.pushNamed(
+                      context,
+                      '/listing',
+                      arguments: movie,
+                    );
                   },
                 ),
               ]),
