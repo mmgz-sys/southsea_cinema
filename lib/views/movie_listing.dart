@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
-
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
   const MovieListing({super.key});
@@ -18,10 +18,7 @@ class _MovieListingState extends State<MovieListing> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(appTitle, style: cinemaHeaderStyle),
-        backgroundColor: cinemaSurface,
-        iconTheme: const IconThemeData(color: cinemaBrand),
-        elevation: 0,
+        title: const Text(appTitle),
       ),
       drawer: const NavDrawer(),
       body: Container(
@@ -82,13 +79,12 @@ class _MovieListingState extends State<MovieListing> {
                 ),
               ),
               const SizedBox(height: 20),
-              ElevatedButton(
+              PrimaryButton(
+                label: 'Add to Order',
                 onPressed: () {
                   setState(() => _bookingMessage =
                       'Added $_quantity tickets to your order');
-                  // Handle the button press
                 },
-                child: const Text('Add to Order'),
               ),
               const SizedBox(height: 30),
               Text(_bookingMessage),

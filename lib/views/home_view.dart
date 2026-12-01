@@ -4,6 +4,7 @@ import 'package:southsea_cinema/repositories/movie_repository.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/basket_button.dart';
+import 'package:southsea_cinema/widgets/nav_drawer.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -15,11 +16,12 @@ class HomeView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Southsea Cinema', style: cinemaHeaderStyle),
+        title: const Text(appTitle, style: cinemaHeaderStyle),
         actions: const [
           BasketButton(),
         ],
       ),
+      drawer: const NavDrawer(),
       body: ListView.builder(
         itemCount: movies.length,
         itemBuilder: (BuildContext context, int index) {

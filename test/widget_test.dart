@@ -14,10 +14,19 @@ void main() {
       expect(find.text('Southsea Cinema'), findsOneWidget);
     });
 
-    testWidgets('Tapping Order Now navigates to MovieListing',
+    testWidgets('Navigation drawer opens from home screen',
         (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
-      await tester.tap(find.text('Order Now').first);
+      await tester.tap(find.byTooltip('Open navigation menu'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Movie Listing'), findsOneWidget);
+    });
+
+    testWidgets('Tapping Order navigates to MovieListing',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.tap(find.text('Order').first);
       await tester.pumpAndSettle();
       expect(find.byType(MovieListing), findsOneWidget);
       expect(find.text('Ponyo (2008) (U)'), findsOneWidget);
@@ -33,7 +42,7 @@ void main() {
       (WidgetTester tester) async {
         await tester.pumpWidget(const SouthseaCinemaApp());
 
-        expect(find.text('Order Now'), findsNWidgets(2));
+        expect(find.text('Order'), findsNWidgets(2));
       },
     );
   });
