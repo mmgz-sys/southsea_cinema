@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/views/home_view.dart';
+import 'package:southsea_cinema/screens/basket_screen.dart';
 
 void main() {
   runApp(const SouthseaCinemaApp());
@@ -13,7 +14,15 @@ class SouthseaCinemaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
         title: 'Southsea Cinema & Arts Centre',
-        home: const HomeView(),
+        initialRoute: '/',
+        routes: <String, WidgetBuilder>{
+          '/': (BuildContext context) {
+            return const HomeView();
+          },
+          '/basket': (BuildContext context) {
+            return const BasketScreen();
+          }
+        },
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
