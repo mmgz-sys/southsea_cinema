@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/main.dart';
+import 'package:southsea_cinema/views/movie_listing.dart';
 
 void main() {
   testWidgets('Basic app loading test', (WidgetTester tester) async {
@@ -13,6 +14,14 @@ void main() {
       expect(find.text('Southsea Cinema'), findsOneWidget);
     });
 
+    testWidgets('Tapping Order Now navigates to MovieListing',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.tap(find.text('Order Now').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(MovieListing), findsOneWidget);
+      expect(find.text('Ponyo (2008) (U)'), findsOneWidget);
+    });
     testWidgets('Displays movie listing', (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
       expect(find.text('Howls Moving Castle'), findsOneWidget);

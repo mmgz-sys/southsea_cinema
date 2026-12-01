@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/models/movie.dart';
 
-class MovieCard extends StatefulWidget {
+class MovieCard extends StatelessWidget {
   final Movie movie;
 
   const MovieCard({super.key, required this.movie});
-
-  @override
-  State<MovieCard> createState() => _MovieCardState();
-}
-
-class _MovieCardState extends State<MovieCard> {
-  String _bookingMessage = '';
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +17,7 @@ class _MovieCardState extends State<MovieCard> {
             children: [
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Image.asset(
-                  widget.movie.posterImagePath,
+                  movie.posterImagePath,
                   width: 100,
                   height: 150,
                   fit: BoxFit.cover,
@@ -35,7 +28,7 @@ class _MovieCardState extends State<MovieCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.movie.title,
+                        movie.title,
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -44,7 +37,7 @@ class _MovieCardState extends State<MovieCard> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        widget.movie.ageRating,
+                        movie.ageRating,
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.black,
@@ -52,14 +45,14 @@ class _MovieCardState extends State<MovieCard> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        widget.movie.screeningTime,
+                        movie.screeningTime,
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.black,
                         ),
                       ),
                       Text(
-                        widget.movie.synopsis,
+                        movie.synopsis,
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.black,
@@ -72,7 +65,7 @@ class _MovieCardState extends State<MovieCard> {
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text(
-                  widget.movie.formattedPrice,
+                  movie.formattedPrice,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -81,21 +74,11 @@ class _MovieCardState extends State<MovieCard> {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    _bookingMessage = 'Booking tickets for ${widget.movie.title}';
+                    Navigator.pushNamed(context, '/listing');
                   },
                   child: const Text('Order Now'),
                 ),
               ]),
-            
-            const SizedBox(height: 8),
-
-            Text (
-              _bookingMessage,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.black,
-              ),
-            )
             ],
           ),
         ));
